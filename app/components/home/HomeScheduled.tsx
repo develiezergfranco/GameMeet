@@ -31,13 +31,13 @@ export const matchesScheduled = [
       {
         id: "2",
         name: "Rodrigo Gonçalves",
-        status: "Ocupado",
+        status: "Disponível",
         image: require("@/assets/matchdetails/rodrigo.png"),
       },
       {
         id: "3",
         name: "Diego Fernandes",
-        status: "Indisponível",
+        status: "Disponível",
         image: require("@/assets/matchdetails/diego.png"),
       },
     ],
@@ -224,9 +224,9 @@ export function HomeScheduled() {
         <Text style={styles.matchContainerHeaderTitle}>Partidas agendadas</Text>
         <Text style={styles.matchContainerHeaderTotal}>Total 6</Text>
       </View>
-      <View style={{flex: 1}}>
-        <FlatList style={{flex: 1}}
-        contentContainerStyle={{ paddingBottom: 100, flexGrow: 1 }}
+      <View style={{ flex: 1 }}>
+        <FlatList style={{ flex: 1 }}
+          contentContainerStyle={{ paddingBottom: 100, flexGrow: 1 }}
           showsVerticalScrollIndicator={false}
           data={matchesScheduled}
           keyExtractor={(item) => item.id}

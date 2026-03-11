@@ -98,7 +98,7 @@ export function Schedule() {
                   selectedMode={modoEscolhido}
                   onSelectMode={setModoEscolhido}
                 />
-              </View>     
+              </View>
               <Pressable
                 style={styles.serverMatchContainer2}
                 onPress={() => setModalVisible(true)}
@@ -166,10 +166,12 @@ export function Schedule() {
                 </View>
                 <Input keyboardType="default" style={styles.footBoxInput} />
               </View>
-              <Button style={styles.buttonSchedule} label="Agendar" />
             </View>
           </ScrollView>
         </KeyboardAvoidingView>
+        <SafeAreaView edges={["bottom"]} style={styles.footerAreaView}>
+          <Button style={styles.buttonSchedule} label="Agendar" />
+        </SafeAreaView>
         <ModalGames
           ModalVisible={ModalVisible}
           setModalVisible={setModalVisible}
@@ -185,8 +187,12 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#0E1647",
   },
+  footerAreaView: {
+    paddingHorizontal: 24,
+  },
   containerHomeScrollView: {
     flexGrow: 1,
+    paddingBottom: 50,
     backgroundColor: "#0E1647",
   },
   viewGap32Content: {
@@ -308,7 +314,6 @@ const styles = StyleSheet.create({
     padding: 12,
   },
   viewGap28Content: {
-    flex: 1,
     display: "flex",
     flexDirection: "column",
     gap: 28,
@@ -321,7 +326,6 @@ const styles = StyleSheet.create({
     height: 56,
     maxWidth: "100%",
     borderRadius: 8,
-    marginTop: 32,
   },
   serverImage: {
     width: 64,

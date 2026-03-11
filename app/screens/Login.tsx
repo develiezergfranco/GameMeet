@@ -3,6 +3,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
 import { LinearGradient } from "expo-linear-gradient";
+import { StatusBar } from "expo-status-bar";
 
 export function LoginPage() {
   const navigation = useNavigation();
@@ -11,8 +12,9 @@ export function LoginPage() {
       colors={['#0A1033', '#0E1647']}
       start={{ x: 1.0, y: 0.5 }}
       end={{ x: 0.0, y: 0.5 }}
-      style={ styles.gradient }
+      style={styles.gradient}
     >
+      <StatusBar style="light" backgroundColor="#0E1647" />
       <SafeAreaView style={styles.loginContainerBackground}>
         <View style={styles.loginImagesContainer}>
           <View style={styles.imageFrontLoginPage}>
@@ -59,8 +61,8 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   gradient: {
-  flex: 1,
-},
+    flex: 1,
+  },
   loginImagesContainer: {
     paddingTop: 26,
   },

@@ -3,6 +3,7 @@ import { useNavigation } from "@react-navigation/native";
 import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 import Svg, { Line } from 'react-native-svg'
 import { ButtonDiscordLogin } from "../components/schedule/buttonlogin";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 function renderPlayer(item: any) {
     return (
@@ -69,7 +70,7 @@ export function MatchDetails({ route }: any) {
                 <Text style={styles.matchDetailsNumberPlayers}>Total {matchInfos.members || '3'}</Text>
             </View>
 
-            <View style={{flex: 1}}>
+            <View style={{ flex: 1 }}>
                 <FlatList
                     style={{ flex: 1 }}
                     contentContainerStyle={{ paddingBottom: 120, flexGrow: 1 }}
@@ -80,7 +81,9 @@ export function MatchDetails({ route }: any) {
                     ItemSeparatorComponent={() => <View style={{ height: 12 }} />}
                 />
             </View>
-            <ButtonDiscordLogin/>
+            <SafeAreaView edges={["bottom"]} style={styles.buttonDiscordLogin}>
+                <ButtonDiscordLogin />
+            </SafeAreaView>
         </View>
     </View>
     )
@@ -95,6 +98,9 @@ const styles = StyleSheet.create({
         width: '100%',
         height: 104,
         padding: 20,
+    },
+    buttonDiscordLogin: {
+        paddingVertical: 40,
     },
     contentMatchHeader: {
         display: 'flex',
